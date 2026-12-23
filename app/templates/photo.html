@@ -1,0 +1,2 @@
+{% set photo_url = product_photo(product) %}
+{% if photo_url %}<img src="{{ photo_url }}" alt="{{ product.name }}" loading="lazy" decoding="async">{% else %}<div class="photo-placeholder"><span>Kitchen<span>House</span></span><small>Нет фотографии</small></div>{% endif %}

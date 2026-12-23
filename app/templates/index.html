@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kitchen House — посуда и товары для кухни</title><link rel="stylesheet" href="{{ url_for('static',path='/css/style.css') }}?v=1.0"></head>
+<body>{% include "header.html" %}
+<main>
+<section class="home-hero">
+  <div class="hero-copy"><h1>Всё для вашей<br>идеальной кухни</h1><p class="hero-text">Посуда, кухонные принадлежности и полезные мелочи, которые делают каждый день приятнее.</p><a class="primary-button" href="/catalog">Перейти в каталог →</a></div>
+  <div class="hero-photo"><img src="/static/images/hero.webp" alt="Керамическая посуда для уютной кухни" fetchpriority="high"></div>
+</section>
+<section class="home-section">
+  <div class="home-heading"><h2>Выберите категорию</h2><a class="details-link" href="/catalog">Весь каталог →</a></div>
+  <div class="home-categories">
+  {% for product in category_products %}<a href="/catalog?category={{ product.category.slug }}" class="home-category"><div class="category-image">{% include "photo.html" %}</div><span>{{ product.category.name }} <span aria-hidden="true">→</span></span></a>{% endfor %}
+  </div>
+</section>
+{% if featured %}
+<section class="home-section featured-section"><div class="home-heading"><h2>Товары для вашей кухни</h2><a class="details-link" href="/catalog">Все товары →</a></div><div class="product-grid featured-grid">{% for product in featured %}{% include "product_card.html" %}{% endfor %}</div></section>
+{% endif %}
+<section class="home-benefits"><div><strong>Бесплатный самовывоз</strong><p>Заберите заказ самостоятельно.</p></div><div><strong>Курьерская доставка</strong><p>Доставка за 1 500 ₸.</p></div><div><strong>Оплата при получении</strong><p>Без онлайн-платежей.</p></div></section>
+</main>
+{% include "footer.html" %}
+</body></html>

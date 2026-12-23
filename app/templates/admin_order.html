@@ -1,0 +1,16 @@
+{% extends "admin_base.html" %}
+{% block title %}Управление заказом №{{ order.id }}{% endblock %}
+{% block admin_content %}
+<div class="admin-heading"><h1>Заказ №{{ order.id }}</h1><span class="status-label">{{ status_labels.get(order.status,order.status) }}</span></div>
+<p class="muted">Оформлен {{ order.created_at|local_date }} (UTC+5)</p>
+<div class="shop-layout">
+<section class="profile-card"><h2>Состав заказа</h2>
+{% for item in order.items %}<div class="summary-row"><div><strong>{{ item.product_name }}</strong><p class="muted">{{ item.quantity }} × {{ item.unit_price|money }}</p></div><strong>{{ item.line_total|money }}</strong></div>{% endfor %}
+<div class="summary-row"><span>Товары</span><strong>{{ order.subtotal|money }}</strong></div><div class="summary-row"><span>Доставка</span><strong>{{ order.delivery_fee|money }}</strong></div><div class="summary-row grand-total"><span>Итого</span><strong>{{ order.total|money }}</strong></div>
+</section>
+<aside class="profile-card"><h2>Получение заказа</h2>
+<dl class="order-address"><dt>Аккаунт покупателя</dt><dd>{{ customer.email if customer else 'Не найден' }}</dd><dt>Получатель</dt><dd>{{ order.customer_name }}</dd><dt>Телефон</dt><dd>{{ order.phone }}</dd><dt>Способ получения</dt><dd>{{ delivery_labels.get(order.delivery_method,order.delivery_method) }}</dd>{% if order.address %}<dt>Адрес</dt><dd>{{ order.address }}</dd>{% endif %}<dt>Оплата</dt><dd>При получении</dd></dl>
+<form method="post" action="/admin/orders/{{ order.id }}/status" class="auth-form admin-status-form">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>Статус заказа<select name="status">{% for key,label in status_labels.items() %}<option value="{{ key }}" {% if order.status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><button class="primary-button" type="submit">Сохранить статус</button></form>
+</aside></div><a class="details-link back-link" href="/admin/orders">← Все заказы</a>
+{% endblock %}

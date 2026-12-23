@@ -1,0 +1,11 @@
+{% extends "account_base.html" %}
+{% block content %}
+<section class="admin-shell">
+  <nav class="admin-nav" aria-label="Управление магазином">
+    {% for key, path, label in [('dashboard','/admin','Обзор'),('products','/admin/products','Товары'),('categories','/admin/categories','Категории'),('orders','/admin/orders','Заказы'),('users','/admin/users','Пользователи')] %}
+    <a href="{{ path }}" {% if section == key %}class="current" aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% block admin_content %}{% endblock %}
+</section>
+{% endblock %}

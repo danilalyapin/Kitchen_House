@@ -1,0 +1,29 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ 'Редактирование товара' if product else 'Новый товар' }}{% endblock %}
+{% block admin_content %}
+<h1>{{ 'Редактирование товара' if product else 'Новый товар' }}</h1>
+<section class="profile-card admin-form-card">
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+{% if not categories %}<p class="form-error">Сначала <a href="/admin/categories/new">создайте категорию</a>.</p>{% endif %}
+<form method="post" action="{{ '/admin/products/' ~ product.id ~ '/edit' if product else '/admin/products/new' }}" class="auth-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Название<input name="name" required minlength="2" maxlength="160" value="{{ values.name }}"></label>
+  <label>Описание<textarea name="description" rows="5" maxlength="5000">{{ values.description }}</textarea></label>
+  <label>Цена, ₸<input type="number" name="price" value="{{ values.price }}" min="1" max="100000000" step="1" required></label>
+  <label>Категория<select name="category_id" required><option value="">Выберите категорию</option>{% for category in categories %}<option value="{{ category.id }}" {% if category.id == values.category_id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></label>
+  <label class="admin-check"><input type="checkbox" name="is_active" value="1" {% if values.is_active %}checked{% endif %}> Показывать в каталоге</label>
+  <button class="primary-button" type="submit" {% if not categories %}disabled{% endif %}>{{ 'Сохранить изменения' if product else 'Добавить товар' }}</button>
+</form>
+</section>
+{% if product %}
+<section class="profile-card admin-form-card photo-admin-card"><h2>Фотография товара</h2>
+<div class="admin-photo-preview">{% include "photo.html" %}</div>
+<form method="post" action="/admin/products/{{ product.id }}/photo" enctype="multipart/form-data" class="auth-form">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>Загрузить фотографию<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><small>JPG, PNG, WebP — до 5 МБ и 16 мегапикселей.</small></label>
+<button class="primary-button" type="submit">Сохранить фотографию</button>
+</form>
+{% if product.image %}<form method="post" action="/admin/products/{{ product.id }}/photo/reset" class="photo-reset"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="cart-link">Вернуть стандартное изображение</button></form>{% endif %}
+</section>
+{% else %}<p class="muted">После создания товара откройте его редактирование, чтобы добавить фотографию.</p>{% endif %}
+<a class="details-link back-link" href="/admin/products">← Все товары</a>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каталог — Kitchen House</title><link rel="stylesheet" href="{{ url_for('static',path='/css/style.css') }}?v=1.0"></head>
+<body>{% include "header.html" %}
+<main class="catalog-page">
+<h1 class="page-title">Каталог товаров</h1>
+<div class="catalog-layout">
+  <aside class="category-sidebar catalog-filter">
+    <form method="get" action="/catalog">
+      <h2>Поиск и фильтры</h2>
+      <label>Название<input name="q" type="search" placeholder="Найти товар" value="{{ search_query }}"></label>
+      <label>Категория<select name="category"><option value="">Все категории</option>{% for item in categories %}<option value="{{ item.slug }}" {% if selected_category==item.slug %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></label>
+      <fieldset><legend>Цена, ₸</legend><div class="price-inputs"><input name="min_price" type="number" min="0" max="100000000" value="{{ min_price }}" placeholder="От" aria-label="Минимальная цена"><input name="max_price" type="number" min="0" max="100000000" value="{{ max_price }}" placeholder="До" aria-label="Максимальная цена"></div></fieldset>
+      <label>Сортировка<select name="sort">{% for key,label in [('default','По умолчанию'),('price_asc','Сначала дешевле'),('price_desc','Сначала дороже'),('newest','Сначала новые')] %}<option value="{{ key }}" {% if sort==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+      <button class="primary-button" type="submit">Применить</button><a class="reset-link" href="/catalog">Сбросить фильтры</a>
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    </form>
+  </aside>
+  <div class="catalog-results">
+    <div class="catalog-result-head"><span class="muted">Найдено товаров: {{ products|length }}</span></div>
+    <section class="product-grid">
+      {% for product in products %}{% include "product_card.html" %}{% else %}<div class="empty-state"><h2>Товары не найдены</h2><p>Попробуйте изменить запрос или фильтры.</p><a class="primary-button" href="/catalog">Показать все товары</a></div>{% endfor %}
+    </section>
+  </div>
+</div>
+</main>
+{% include "footer.html" %}
+</body></html>

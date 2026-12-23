@@ -1,0 +1,18 @@
+{% extends "account_base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<section class="dashboard">
+  <h1>Личный кабинет</h1>
+  <p class="muted">Здравствуйте, {{ account.name }}!</p>
+  <div class="profile-card"><h2>Ваш профиль</h2>
+    <dl><dt>Имя</dt><dd>{{ account.name }}</dd><dt>Электронная почта</dt><dd>{{ account.email }}</dd><dt>Роль</dt><dd>{{ 'Администратор' if account.role == 'admin' else 'Покупатель' }}</dd></dl>
+    {% if account.role == 'admin' %}<a class="primary-button" href="/admin">Открыть админ-панель</a>{% endif %}
+  </div>
+  <section class="profile-card order-history">
+    <div class="section-row"><h2>Мои заказы</h2><a class="details-link" href="/orders">Все заказы →</a></div>
+    {% for order in orders %}<a class="order-history-row" href="/orders/{{ order.id }}"><span>Заказ №{{ order.id }}<small>{{ order.created_at|local_date }}</small></span><strong>{{ order.total|money }}</strong><span>{{ status_labels.get(order.status, order.status) }}</span></a>
+    {% else %}<p class="muted">У вас пока нет заказов.</p>{% endfor %}
+  </section>
+  <a class="primary-button" href="/catalog">Продолжить покупки</a>
+</section>
+{% endblock %}

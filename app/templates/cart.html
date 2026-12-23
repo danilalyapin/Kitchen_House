@@ -1,0 +1,31 @@
+{% extends "account_base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<section class="shop-dashboard">
+  <h1>Корзина</h1>
+  {% if items %}
+  <div class="shop-layout">
+    <section class="profile-card cart-list">
+    {% for item in items %}
+      <article class="cart-row">
+        <div class="cart-item-info">{% if item.product %}{% set product=item.product %}<div class="cart-thumbnail">{% include "photo.html" %}</div>{% endif %}
+          {% if item.product and available(item) %}<a href="/product/{{ item.product.slug }}" class="cart-product-name">{{ item.product.name }}</a>
+          <span class="muted">{{ item.product.price|money }} за шт.</span>
+          {% else %}<strong>{{ item.product.name if item.product else "Удалённый товар" }}</strong><span class="form-error">Товар недоступен</span>{% endif %}
+        </div>
+        <div class="cart-controls">
+          {% if available(item) %}<form method="post" action="/cart/update/{{ item.id }}" class="quantity-form">
+            <input type="hidden" name="csrf" value="{{ csrf }}"><label>Количество <input type="number" name="quantity" min="1" max="99" value="{{ item.quantity }}" required></label><button type="submit" class="cart-link">Обновить</button>
+          </form>{% endif %}
+          <form method="post" action="/cart/remove/{{ item.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="remove-button">Удалить</button></form>
+        </div>
+        {% if available(item) %}<strong class="line-price">{{ (item.product.price * item.quantity)|money }}</strong>{% endif %}
+      </article>
+    {% endfor %}
+    </section>
+    <aside class="profile-card shop-summary"><h2>Ваш заказ</h2><div class="summary-row"><span>Товары</span><strong>{{ subtotal|money }}</strong></div><p class="muted">Стоимость доставки зависит от способа получения.</p>{% if can_checkout %}<a href="/checkout" class="primary-button">Оформить заказ</a>{% else %}<p role="alert" class="form-error">Удалите недоступные товары, чтобы продолжить.</p>{% endif %}</aside>
+  </div>
+  {% else %}<div class="profile-card"><h2>Корзина пока пуста</h2><p class="muted">Выберите товары в каталоге.</p><a class="primary-button" href="/catalog">Перейти в каталог</a></div>{% endif %}
+  {% if items %}<a href="/catalog" class="details-link back-link">← Продолжить покупки</a>{% endif %}
+</section>
+{% endblock %}

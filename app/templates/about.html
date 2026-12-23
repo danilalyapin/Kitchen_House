@@ -1,0 +1,11 @@
+{% extends "account_base.html" %}
+{% block title %}О магазине{% endblock %}
+{% block content %}
+<section class="shop-dashboard">
+<h1>О Kitchen House</h1>
+<div class="shop-layout">
+<section class="profile-card"><h2>Посуда и товары для кухни</h2><p class="muted">Kitchen House — учебный интернет-магазин, в котором можно найти посуду, кухонные принадлежности, товары для хранения и приготовления пищи.</p><p>Выберите товар в каталоге, войдите в аккаунт, добавьте товар в корзину и оформите заказ. История покупок и статус заказа доступны в личном кабинете.</p><a class="primary-button" href="/catalog">Перейти в каталог</a></section>
+<aside class="profile-card"><h2>Получение и оплата</h2><dl class="order-address"><dt>Самовывоз</dt><dd>Бесплатно</dd><dt>Курьерская доставка</dt><dd>1 500 ₸</dd><dt>Оплата</dt><dd>При получении</dd></dl><p class="muted">Заказы, доставка и оплата демонстрационные. Фактические продажи не производятся.</p></aside>
+</div>
+</section>
+{% endblock %}

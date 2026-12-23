@@ -1,0 +1,10 @@
+{% extends "admin_base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block admin_content %}
+<h1>Пользователи</h1>
+<form method="get" class="admin-filter"><input name="q" value="{{ q }}" placeholder="Имя или электронная почта" aria-label="Поиск пользователя"><button class="primary-button" type="submit">Найти</button><a class="details-link" href="/admin/users">Сбросить</a></form>
+<div class="profile-card admin-table-card table-scroll"><table class="admin-table"><thead><tr><th>ID</th><th>Имя</th><th>Электронная почта</th><th>Роль</th><th>Заказов</th></tr></thead><tbody>
+{% for id,name,email,role,count in rows %}<tr><td>{{ id }}</td><td>{{ name }}</td><td>{{ email }}</td><td>{{ 'Администратор' if role == 'admin' else 'Покупатель' }}</td><td>{{ count }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Пользователи не найдены.</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted">Роли назначаются только через локальную команду управления. Пароли не отображаются.</p>
+{% endblock %}

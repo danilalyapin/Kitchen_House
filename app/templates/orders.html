@@ -1,0 +1,9 @@
+{% extends "account_base.html" %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<section class="shop-dashboard"><h1>Мои заказы</h1><div class="profile-card">
+{% for order in orders %}
+<a class="order-history-row" href="/orders/{{ order.id }}"><span>Заказ №{{ order.id }}<small>{{ order.created_at|local_date }}</small></span><strong>{{ order.total|money }}</strong><span class="status-label">{{ status_labels.get(order.status, order.status) }}</span></a>
+{% else %}<p class="muted">У вас пока нет заказов.</p><a class="primary-button" href="/catalog">Перейти в каталог</a>{% endfor %}
+</div><a class="details-link back-link" href="/account">← Личный кабинет</a></section>
+{% endblock %}

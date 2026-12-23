@@ -1,0 +1,9 @@
+<article class="product-card">
+  <a class="product-art" href="/product/{{ product.slug }}" aria-label="{{ product.name }}">{% include "photo.html" %}</a>
+  <div class="product-info">
+    <a class="product-category" href="/catalog?category={{ product.category.slug }}">{{ product.category.name }}</a>
+    <h3><a href="/product/{{ product.slug }}">{{ product.name }}</a></h3>
+    <div class="product-bottom"><strong>{{ product.price|money }}</strong><a class="details-link" href="/product/{{ product.slug }}">Подробнее →</a></div>
+    {% include "add_to_cart.html" %}
+  </div>
+</article>

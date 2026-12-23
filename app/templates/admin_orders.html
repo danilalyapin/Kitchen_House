@@ -1,0 +1,10 @@
+{% extends "admin_base.html" %}
+{% block title %}Управление заказами{% endblock %}
+{% block admin_content %}
+<h1>Заказы покупателей</h1>
+<form method="get" class="admin-filter"><input name="q" value="{{ q }}" placeholder="Номер, имя или электронная почта" aria-label="Поиск заказа"><select name="status" aria-label="Статус"><option value="">Все статусы</option>{% for key,label in status_labels.items() %}<option value="{{ key }}" {% if status==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button type="submit" class="primary-button">Найти</button><a class="details-link" href="/admin/orders">Сбросить</a></form>
+<div class="profile-card admin-table-card table-scroll"><table class="admin-table">
+<thead><tr><th>Заказ</th><th>Покупатель</th><th>Получение</th><th>Сумма</th><th>Статус</th><th></th></tr></thead><tbody>
+{% for order,email in records %}<tr><td><strong>№{{ order.id }}</strong><small>{{ order.created_at|local_date }}</small></td><td>{{ order.customer_name }}<small>{{ email }}</small></td><td>{{ delivery_labels.get(order.delivery_method, order.delivery_method) }}</td><td class="nowrap">{{ order.total|money }}</td><td><span class="status-label">{{ status_labels.get(order.status,order.status) }}</span></td><td><a class="cart-link" href="/admin/orders/{{ order.id }}">Открыть</a></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Заказы не найдены.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

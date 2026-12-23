@@ -1,0 +1,18 @@
+{% extends "admin_base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block admin_content %}
+<h1>Админ-панель</h1>
+<div class="admin-cards">
+  <a class="profile-card admin-metric" href="/admin/products"><span>Товары на продаже</span><strong>{{ active_count }}</strong><small>Всего {{ product_count }}</small></a>
+  <a class="profile-card admin-metric" href="/admin/categories"><span>Категории</span><strong>{{ category_count }}</strong></a>
+  <a class="profile-card admin-metric" href="/admin/orders"><span>Заказы</span><strong>{{ order_count }}</strong><small>Новые: {{ new_count }}</small></a>
+  <a class="profile-card admin-metric" href="/admin/users"><span>Пользователи</span><strong>{{ user_count }}</strong></a>
+  <article class="profile-card admin-metric admin-metric-wide"><span>Сумма выполненных заказов</span><strong>{{ completed_sum|money }}</strong><small>По статусам заказов, без проверки фактической оплаты</small></article>
+</div>
+<section class="profile-card admin-table-card">
+  <div class="section-row"><h2>Последние заказы</h2><a href="/admin/orders" class="details-link">Все заказы →</a></div>
+  {% for order in orders %}
+    <a class="order-history-row" href="/admin/orders/{{ order.id }}"><span>Заказ №{{ order.id }}<small>{{ order.created_at|local_date }} · {{ order.customer_name }}</small></span><strong>{{ order.total|money }}</strong><span class="status-label">{{ status_labels.get(order.status, order.status) }}</span></a>
+  {% else %}<p class="muted">Заказов пока нет.</p>{% endfor %}
+</section>
+{% endblock %}

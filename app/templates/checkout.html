@@ -1,0 +1,47 @@
+{% extends "account_base.html" %}
+{% block title %}Оформление заказа{% endblock %}
+{% block content %}
+<section class="shop-dashboard">
+<h1>Оформление заказа</h1>
+<form method="post" action="/checkout" class="shop-layout checkout-layout">
+  <section class="profile-card auth-form checkout-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h2>Контакты и получение</h2>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <label>Имя получателя<input name="name" required minlength="2" maxlength="100" autocomplete="name" value="{{ name }}"></label>
+    <label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+7 700 000 00 00" value="{{ phone }}"></label>
+    <fieldset class="delivery-options"><legend>Способ получения</legend>
+      <label><input type="radio" name="delivery_method" value="pickup" {% if delivery_method != 'courier' %}checked{% endif %}> <span>Самовывоз <small>Бесплатно</small></span></label>
+      <label><input type="radio" name="delivery_method" value="courier" {% if delivery_method == 'courier' %}checked{% endif %}> <span>Курьерская доставка <small>1 500 ₸</small></span></label>
+    </fieldset>
+    <label id="address-field">Адрес доставки<input name="address" maxlength="400" autocomplete="street-address" value="{{ address }}" placeholder="Город, улица, дом, квартира"><small>Обязательно только при доставке.</small></label>
+    <div class="payment-note"><strong>Оплата при получении</strong><p class="muted">Оплата через сайт не производится.</p></div>
+  </section>
+  <aside class="profile-card shop-summary">
+    <h2>Состав заказа</h2>
+    {% for item in items %}<div class="summary-row"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>{{ (item.product.price * item.quantity)|money }}</strong></div>{% endfor %}
+    <div class="summary-row"><span>Товары</span><strong>{{ subtotal|money }}</strong></div>
+    <div class="summary-row"><span>Доставка</span><strong id="delivery-fee">{{ delivery_fee|money }}</strong></div>
+    <div class="summary-row grand-total"><span>Итого</span><strong id="checkout-total" data-subtotal="{{ subtotal }}">{{ (subtotal + delivery_fee)|money }}</strong></div>
+    <button type="submit" class="primary-button">Подтвердить заказ</button>
+  </aside>
+</form>
+<a class="details-link back-link" href="/cart">← Вернуться в корзину</a>
+</section>
+<script>
+  const radios = document.querySelectorAll('input[name="delivery_method"]');
+  function refreshTotal() {
+    const courier = document.querySelector('input[name="delivery_method"]:checked').value === 'courier';
+    const fee = courier ? 1500 : 0;
+    const total = document.getElementById('checkout-total');
+    const format = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₸';
+    document.getElementById('delivery-fee').textContent = format(fee);
+    total.textContent = format(Number(total.dataset.subtotal) + fee);
+    const address = document.querySelector('input[name="address"]');
+    address.required = courier;
+    document.getElementById('address-field').hidden = !courier;
+  }
+  radios.forEach(radio => radio.addEventListener('change', refreshTotal));
+  refreshTotal();
+</script>
+{% endblock %}

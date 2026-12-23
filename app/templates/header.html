@@ -1,0 +1,16 @@
+<header class="header">
+  <a class="logo" href="/">Kitchen<span>House</span></a>
+  <nav aria-label="Основное меню">
+    <a href="/">Главная</a><a href="/catalog">Каталог</a><a href="/about">О магазине</a>
+  </nav>
+  <div class="account-nav">
+    <a class="cart-link cart-nav" href="/cart">Корзина{% if cart_count %} <span class="cart-count">{{ cart_count }}</span>{% endif %}</a>
+    {% if account %}
+      <a href="/account" class="account-link">Личный кабинет</a>
+      {% if account.role == 'admin' %}<a href="/admin" class="account-link">Админ-панель</a>{% endif %}
+      <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="cart-link" type="submit">Выйти</button></form>
+    {% else %}
+      <a href="/login" class="account-link">Войти</a><a href="/register" class="cart-link">Регистрация</a>
+    {% endif %}
+  </div>
+</header>

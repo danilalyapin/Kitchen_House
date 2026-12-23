@@ -1,0 +1,13 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ 'Редактирование категории' if category else 'Новая категория' }}{% endblock %}
+{% block admin_content %}
+<h1>{{ 'Редактирование категории' if category else 'Новая категория' }}</h1>
+<section class="profile-card admin-form-card">
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<form class="auth-form" method="post" action="{{ '/admin/categories/' ~ category.id ~ '/edit' if category else '/admin/categories/new' }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Название<input name="name" required minlength="2" maxlength="100" value="{{ name }}"></label>
+<label>Описание<textarea name="description" maxlength="500" rows="4">{{ description }}</textarea></label>
+<button class="primary-button" type="submit">Сохранить категорию</button>
+</form></section><a class="details-link back-link" href="/admin/categories">← Все категории</a>
+{% endblock %}
